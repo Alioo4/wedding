@@ -352,54 +352,69 @@ function initScrollReveal() {
 // MUSIC PLAYER  (Web Audio API piano + <audio> fallback)
 // ───────────────────────────────────────────────
 
-let isPlaying = true; // Default ON as requested
+let isPlaying = false;
 let audioCtx = null;
 let masterGain = null;
 let reverbNode = null;
 let pianoScheduler = null;
 const audioEl = document.getElementById('bg-music');
-const USE_AUDIO_FILE = false; // set true if you add music.mp3 to the folder
+const USE_AUDIO_FILE = true;
 
 // ── Piano melody: Gymnopedie / Interstellar style
 // Notes encoded as [semitone offset from C4, duration in beats, delay in beats]
 // C4 = MIDI 60. Tempo = 54 BPM (slow, romantic)
-const BPM = 54;
-const BEAT = 60 / BPM; // seconds per beat
+const BPM = 76;
+const BEAT = 60 / BPM;
 
-// Romantic piano melody (Gymnopedie No.1 inspired, repeating)
+// Original minimalist piano piece inspired by contemporary neo-classical style
 const MELODY = [
-  // bar 1 — right hand melody
-  [4, 3, 0],   // E4
-  [7, 1, 3],   // G4
-  [9, 2, 4],   // A4
-  // bar 2
-  [7, 2, 6],   // G4
-  [4, 1, 8],   // E4
-  [2, 3, 9],   // D4
-  // bar 3
-  [0, 3, 12],  // C4
-  [4, 1, 15],  // E4
-  [7, 2, 16],  // G4
-  // bar 4
-  [9, 3, 18],  // A4
-  [7, 1, 21],  // G4
-  [4, 2, 22],  // E4
+  [16, 1.5, 0],
+  [14, 1.5, 1.5],
+  [12, 1.5, 3],
+  [9,  1.5, 4.5],
+
+  [11, 3,   6],
+
+  [12, 1.5, 9],
+  [14, 1.5, 10.5],
+
+  [16, 1.5, 12],
+  [19, 1.5, 13.5],
+  [16, 3,   15],
+
+  [14, 1.5, 18],
+  [12, 1.5, 19.5],
+  [11, 3,   21],
 ];
 
-// Left hand bass/chord accompaniment
 const BASS = [
-  // bar 1 (C major)
-  [-8, 6, 0],  // E3
-  [-5, 6, 0],  // G3
-  // bar 2 (D minor)
-  [-10, 6, 6], // D3
-  [-7, 6, 6],  // F3
-  // bar 3 (C major)
-  [-12, 6, 12],// C3
-  [-8, 6, 12], // E3
-  // bar 4 (A minor)
-  [-15, 6, 18],// A2
-  [-8, 6, 18], // E3
+  [-15, 1, 0],
+  [-8,  1, 1],
+  [-3,  1, 2],
+  [-8,  1, 3],
+  [-15, 1, 4],
+  [-3,  1, 5],
+
+  [-17, 1, 6],
+  [-10, 1, 7],
+  [-5,  1, 8],
+  [-10, 1, 9],
+  [-17, 1, 10],
+  [-5,  1, 11],
+
+  [-12, 1, 12],
+  [-5,  1, 13],
+  [0,   1, 14],
+  [-5,  1, 15],
+  [-12, 1, 16],
+  [0,   1, 17],
+
+  [-15, 1, 18],
+  [-8,  1, 19],
+  [-3,  1, 20],
+  [-8,  1, 21],
+  [-15, 1, 22],
+  [-3,  1, 23],
 ];
 
 const TOTAL_BEATS = 24;
@@ -408,7 +423,7 @@ const LOOP_DURATION = TOTAL_BEATS * BEAT;
 // Build reverb impulse response
 function buildReverb(ctx) {
   const rate = ctx.sampleRate;
-  const len = rate * 3.5; // 3.5 second reverb tail
+  const len = rate * 4.5; // 4.5 second reverb tail
   const buf = ctx.createBuffer(2, len, rate);
   for (let c = 0; c < 2; c++) {
     const d = buf.getChannelData(c);
@@ -459,10 +474,12 @@ function playNote(ctx, semitone, startTime, duration, volume = 0.18) {
 // Schedule one full loop of the melody
 function scheduleLoop(startTime) {
   MELODY.forEach(([semi, dur, delay]) => {
-    playNote(audioCtx, semi, startTime + delay * BEAT, dur * BEAT, 0.20);
+    const vol = delay >= 24 ? 0.30 : delay >= 16 ? 0.23 : 0.18;
+    playNote(audioCtx, semi, startTime + delay * BEAT, dur * BEAT, vol);
   });
   BASS.forEach(([semi, dur, delay]) => {
-    playNote(audioCtx, semi, startTime + delay * BEAT, dur * BEAT, 0.08);
+    const vol = delay >= 24 ? 0.11 : delay >= 16 ? 0.09 : 0.07;
+    playNote(audioCtx, semi, startTime + delay * BEAT, dur * BEAT, vol);
   });
 }
 
@@ -514,13 +531,12 @@ function toggleMusic() {
   const wave = document.getElementById('musicWave');
   const btn  = document.getElementById('music-btn');
 
-  if (USE_AUDIO_FILE && audioEl.src) {
-    // ── Use external audio file if available
+  if (USE_AUDIO_FILE) {
     if (isPlaying) {
       audioEl.pause();
       isPlaying = false;
     } else {
-      audioEl.volume = 0.4;
+      audioEl.volume = 0.5;
       audioEl.play().then(() => { isPlaying = true; updateMusicUI(true); }).catch(console.warn);
       return;
     }
@@ -693,17 +709,47 @@ document.addEventListener('DOMContentLoaded', () => {
   initPetals();
   initHeroAnimations();
 
-  // Try to start music on first user interaction (browser requirement)
-  const startMusicOnInteraction = () => {
-    if (isPlaying) {
+  // Start music — called on load or first gesture
+  function startMusic() {
+    if (isPlaying) return;
+    if (USE_AUDIO_FILE) {
+      audioEl.volume = 0.5;
+      audioEl.play().then(() => {
+        isPlaying = true;
+        updateMusicUI(true);
+        removeGestureListeners();
+      }).catch(() => {});
+    } else {
       startPiano();
+      isPlaying = true;
       updateMusicUI(true);
+      removeGestureListeners();
     }
-    document.removeEventListener('click', startMusicOnInteraction);
-    document.removeEventListener('touchstart', startMusicOnInteraction);
-  };
-  document.addEventListener('click', startMusicOnInteraction);
-  document.addEventListener('touchstart', startMusicOnInteraction);
+  }
+
+  // Listen to every possible first gesture so music starts instantly
+  const GESTURE_EVENTS = ['click','touchstart','touchmove','scroll','keydown','mousemove','pointerdown'];
+
+  function removeGestureListeners() {
+    GESTURE_EVENTS.forEach(e => document.removeEventListener(e, onGesture));
+  }
+
+  function onGesture() { startMusic(); }
+
+  // Try autoplay immediately (works on desktop without interaction)
+  if (USE_AUDIO_FILE) {
+    audioEl.volume = 0.5;
+    audioEl.play().then(() => {
+      isPlaying = true;
+      updateMusicUI(true);
+    }).catch(() => {
+      // Blocked — wait for any gesture
+      updateMusicUI(false);
+      GESTURE_EVENTS.forEach(e => document.addEventListener(e, onGesture, { passive: true }));
+    });
+  } else {
+    GESTURE_EVENTS.forEach(e => document.addEventListener(e, onGesture, { passive: true }));
+  }
 
   // Start countdown timer
   updateCountdown();
