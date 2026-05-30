@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">To'y Taklifi — Javlonbek & Mashxuraxon</title>
+  <meta name="description" content="Javlonbek va Mashxuraxonning to'y taklifi. Wedding invitation of Javlonbek and Mashxuraxon." />
+
+  <!-- Fonts -->  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───────────────── MUSIC PLAYER ───────────────── -->
+  <div class="music-player" id="music-player">
+    <button class="music-btn" id="music-btn" aria-label="Play music" onclick="toggleMusic()">
+      <span class="music-icon" id="music-icon">♪</span>
+      <span class="music-wave" id="musicWave">
+        <span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </button>
+    <audio id="bg-music" loop preload="auto">
+      <!--
+        MUSIC SETUP:
+        Option A (built-in) — the Web Audio API piano plays automatically when user clicks ♪
+        Option B (custom)   — place your music.mp3 in this folder, then set USE_AUDIO_FILE = true in app.js
+      -->
+    </audio>
+  </div>
+
+  <!-- ───────────────── NAVBAR / LANG SWITCHER ───────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">J & M</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btn-uz" onclick="setLang('uz')">UZ</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+
+  <!-- ───────────────── HERO SECTION ───────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-pre" data-key="hero_pre">Siz hurmatli mehmonimizga aylanting</p>
+      <div class="couple-names">
+        <span class="bride-name">Javlonbek</span>
+        <span class="ampersand">&amp;</span>
+        <span class="groom-name">Mashxuraxon</span>
+      </div>
+      <div class="divider-ornament">
+        <svg viewBox="0 0 300 20" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="110" y2="10" stroke="#c9a96e" stroke-width="0.8"/>
+          <circle cx="130" cy="10" r="3" fill="none" stroke="#c9a96e" stroke-width="1"/>
+          <circle cx="150" cy="10" r="5" fill="none" stroke="#c9a96e" stroke-width="1"/>
+          <circle cx="170" cy="10" r="3" fill="none" stroke="#c9a96e" stroke-width="1"/>
+          <line x1="190" y1="10" x2="300" y2="10" stroke="#c9a96e" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <p class="hero-date">26 · VI · 2026</p>
+      <p class="hero-time" data-key="hero_time">Soat 19:00 da</p>
+      <div class="countdown" id="countdown">
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-days">00</span>
+          <span class="countdown-label" data-key="cd_days">Kun</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-hours">00</span>
+          <span class="countdown-label" data-key="cd_hours">Soat</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-mins">00</span>
+          <span class="countdown-label" data-key="cd_mins">Daqiqa</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-secs">00</span>
+          <span class="countdown-label" data-key="cd_secs">Soniya</span>
+        </div>
+      </div>
+      <a href="#rsvp" class="hero-cta" data-key="hero_cta">Tasdiqlash</a>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── INVITATION TEXT ───────────────── -->
+  <section class="section invitation-section" id="invitation">
+    <div class="container">
+      <div class="section-badge" data-key="inv_badge">Taklif</div>
+      <h2 class="section-title" data-key="inv_title">Aziz mehmon</h2>
+      <div class="gold-divider"></div>
+      <div class="inv-text" data-key="inv_text">
+        Biz — Javlonbek va Mashxuraxon — hayotimizning eng muhim kunida
+        siz bilan birga bo'lishi uchun sizni to'yimizga taklif qilishdan
+        cheksiz xursandmiz. Bu kecha sizning mehribonligingiz va
+        sevgingiz bilan yanada yorqin bo'ladi.
+      </div>
+      <p class="inv-signature" data-key="inv_signature">Muhabbat bilan, Javlonbek & Mashxuraxon</p>
+    </div>
+  </section>
+
+  <!-- ───────────────── LOCATION SECTION ───────────────── -->
+  <section class="section location-section" id="location">
+    <div class="container">
+      <div class="section-badge" data-key="loc_badge">Manzil</div>
+      <h2 class="section-title" data-key="loc_title">To'y joyi</h2>
+      <div class="gold-divider"></div>
+      <div class="location-card">
+        <div class="location-icon">◈</div>
+        <h3 class="venue-name">Yunusobod to'yxonasi</h3>
+        <p class="venue-address" data-key="loc_address">Toshkent sh., Yunusobod tumani</p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=41.367742,69.285012"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map-btn"
+          data-key="loc_map_btn"
+        >
+          Google Maps da ochish
+        </a>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2993.332!2d69.285012!3d41.367742!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDIyJzAzLjkiTiA2OcKwMTcnMDYuMCJF!5e0!3m2!1suz!2suz!4v1714710000000"
+          width="100%"
+          height="350"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Wedding venue location"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ───────────────── RSVP SECTION ───────────────── -->
+  <section class="section rsvp-section" id="rsvp">
+    <div class="container">
+      <div class="section-badge" data-key="rsvp_badge">RSVP</div>
+      <h2 class="section-title" data-key="rsvp_title">Tasdiqlash</h2>
+      <div class="gold-divider"></div>
+      <p class="rsvp-subtitle" data-key="rsvp_subtitle">Iltimos, kelishingizni tasdiqlang</p>
+      <form class="rsvp-form" id="rsvp-form" onsubmit="submitRSVP(event)">
+        <div class="form-group">
+          <label data-key="rsvp_name_label">Ismingiz</label>
+          <input
+            type="text"
+            id="rsvp-name"
+            class="form-input"
+            data-key-placeholder="rsvp_name_placeholder"
+            placeholder="Ism Familiya"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label data-key="rsvp_phone_label">Telefon</label>
+          <input
+            type="tel"
+            id="rsvp-phone"
+            class="form-input"
+            data-key-placeholder="rsvp_phone_placeholder"
+            placeholder="+998 __ ___ __ __"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label data-key="rsvp_guests_label">Сколько человек придёт?</label>
+          <input
+            type="number"
+            id="rsvp-guests"
+            class="form-input"
+            data-key-placeholder="rsvp_guests_placeholder"
+            placeholder="Например: 2"
+            min="1"
+            max="20"
+            required
+          />
+        </div>
+        <button type="submit" class="submit-btn" data-key="rsvp_submit">Yuborish</button>
+      </form>
+      <div class="rsvp-success" id="rsvp-success">
+        <div class="success-icon">✓</div>
+        <p data-key="rsvp_success">Tasdiqlash qabul qilindi. Sizi kutib qolamiz!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── FOOTER ───────────────── -->
+  <footer class="footer">
+    <div class="footer-ornament">
+      <svg viewBox="0 0 200 30" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="15" x2="70" y2="15" stroke="#c9a96e" stroke-width="0.6" opacity="0.6"/>
+        <circle cx="85" cy="15" r="2.5" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.7"/>
+        <circle cx="100" cy="15" r="4" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.9"/>
+        <circle cx="115" cy="15" r="2.5" fill="none" stroke="#c9a96e" stroke-width="0.8" opacity="0.7"/>
+        <line x1="130" y1="15" x2="200" y2="15" stroke="#c9a96e" stroke-width="0.6" opacity="0.6"/>
+      </svg>
+    </div>
+    <p class="footer-names">Javlonbek &amp; Mashxuraxon</p>
+    <p class="footer-date">26 · VI · 2026</p>
+    <p class="footer-credit" data-key="footer_made">Sevgi bilan yaratildi ♡</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
