@@ -40,7 +40,7 @@ sevgingiz bilan yanada yorqin bo'ladi.`,
     loc_badge: "Manzil",
     loc_title: "To'y joyi",
     loc_address: "Toshkent sh., Yunusobod tumani",
-    loc_map_btn: "Google Maps da ochish",
+    loc_map_btn: "Yandex Maps da ochish",
 
     // Schedule
     sch_badge: "Dastur",
@@ -112,7 +112,7 @@ sevgingiz bilan yanada yorqin bo'ladi.`,
     loc_badge: "Адрес",
     loc_title: "Место проведения",
     loc_address: "г. Ташкент, Юнусабадский район",
-    loc_map_btn: "Открыть в Google Maps",
+    loc_map_btn: "Открыть в Yandex Maps",
 
     // Schedule
     sch_badge: "Программа",
@@ -184,7 +184,7 @@ filling it with warmth and love.`,
     loc_badge: "Location",
     loc_title: "Venue",
     loc_address: "Tashkent, Yunusabad District",
-    loc_map_btn: "Open in Google Maps",
+    loc_map_btn: "Open in Yandex Maps",
 
     // Schedule
     sch_badge: "Program",
